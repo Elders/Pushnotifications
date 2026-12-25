@@ -48,7 +48,7 @@ namespace PushNotifications.Delivery.Pushy
                 if (log.IsEnabled(LogLevel.Error))
                 {
                     string dataErrors = result.Data?.Error.Error;
-                    log.LogError($"{result.Response.StatusCode} Failed to sent notification '{notification.NotificationPayload.Body}'{Environment.NewLine}{dataErrors}{Environment.NewLine}{result.Response.ReasonPhrase}");
+                    log.LogError($"{result.Response.StatusCode} Failed to send notification '{notification.NotificationPayload.Body}'{Environment.NewLine}{dataErrors}{Environment.NewLine}{result.Response.ReasonPhrase}");
                 }
 
                 return SendTokensResult.Failed;
@@ -86,7 +86,7 @@ namespace PushNotifications.Delivery.Pushy
                 if (log.IsEnabled(LogLevel.Error))
                 {
                     string dataErrors = result.Data.Error.Error;
-                    log.LogError($"{result.Response.StatusCode} Failed to sent notification '{notification.NotificationPayload.Body}'{Environment.NewLine}{dataErrors}{Environment.NewLine}{result.Response.ReasonPhrase}");
+                    log.LogError($"{result.Response.StatusCode} Failed to send notification '{notification.NotificationPayload.Body}'{Environment.NewLine}{dataErrors}{Environment.NewLine}{result.Response.ReasonPhrase}");
                 }
 
                 return false;
@@ -106,7 +106,7 @@ namespace PushNotifications.Delivery.Pushy
             const string resource = "devices/subscribe";
 
             if (log.IsEnabled(LogLevel.Debug))
-                log.LogDebug($"Subscribing '{token.Token}' to topic: `{topic}'");
+                log.LogDebug($"Subscribing '{token.Token}' to topic: '{topic}'");
 
             var model = new PushyTopicSubscriptionModel(token.Token, topic);
 
@@ -118,7 +118,7 @@ namespace PushNotifications.Delivery.Pushy
                 if (log.IsEnabled(LogLevel.Error))
                 {
                     string dataErrors = result.Data.Error.Error;
-                    log.LogError($"{result.Response.StatusCode} - Failed to subscribe to topic. Token: '{token.Token}', Topic: {topic}'{Environment.NewLine}{dataErrors}{Environment.NewLine}{result.Response.ReasonPhrase}");
+                    log.LogError($"{result.Response.StatusCode} - Failed to subscribe to topic. Token: '{token.Token}', Topic: '{topic}'{Environment.NewLine}{dataErrors}{Environment.NewLine}{result.Response.ReasonPhrase}");
                 }
 
                 return false;
@@ -138,7 +138,7 @@ namespace PushNotifications.Delivery.Pushy
             const string resource = "devices/unsubscribe";
 
             if (log.IsEnabled(LogLevel.Debug))
-                log.LogDebug($"Unsubscribing '{token.Token}' from topic: `{topic}'");
+                log.LogDebug($"Unsubscribing '{token.Token}' from topic: '{topic}'");
 
             var model = new PushyTopicSubscriptionModel(token.Token, topic);
 
@@ -150,14 +150,14 @@ namespace PushNotifications.Delivery.Pushy
                 if (log.IsEnabled(LogLevel.Error))
                 {
                     string dataErrors = result.Data.Error.Error;
-                    log.LogError($"{result.Response.StatusCode} - Failed to unsubscribe from topic. Token: '{token.Token}', Topic: {topic}'{Environment.NewLine}{dataErrors}{Environment.NewLine}{result.Response.ReasonPhrase}");
+                    log.LogError($"{result.Response.StatusCode} - Failed to unsubscribe from topic. Token: '{token.Token}', Topic: '{topic}'{Environment.NewLine}{dataErrors}{Environment.NewLine}{result.Response.ReasonPhrase}");
                 }
 
                 return false;
             }
 
             if (log.IsEnabled(LogLevel.Information))
-                log.LogInformation($"Unsubscribed token {token.Token} to topic '{topic}'");
+                log.LogInformation($"Unsubscribed token {token.Token} from topic '{topic}'");
 
             return true;
         }

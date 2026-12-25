@@ -78,7 +78,7 @@ namespace PushNotifications.Ports
                     }
                     await Task.Delay(30000);
                     pushResult = await delivery.SendAsync(tokens, notificationForDelivery);
-                    logger.LogWarning($"Retry {i} to sent push notification");
+                    logger.LogWarning($"Retry {i} to send push notification");
                 }
             }
 
